@@ -30,6 +30,7 @@ export interface Producto {
   fechaVencimiento: string | null;
   estado: EstadoStock;
   porVencer: boolean;
+  vencido: boolean;
 }
 
 export interface ProductoRequest {

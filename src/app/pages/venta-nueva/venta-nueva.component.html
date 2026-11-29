@@ -37,9 +37,9 @@
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
               <input #buscador id="buscador" class="form-control" placeholder="Nombre o código..." autocomplete="off"
-                     [ngModel]="texto()" (ngModelChange)="texto.set($event)" (keydown.enter)="agregar()">
+                     [ngModel]="texto()" (ngModelChange)="texto.set($event); aviso.set(null)" (keydown.enter)="agregar()">
             </div>
-            @if (sugerencias().length > 0) {
+            @if (sugerencias().length > 0 && !aviso()) {
               <div class="list-group position-absolute w-100 shadow-sm" style="z-index: 20">
                 @for (p of sugerencias(); track p.id) {
                   <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between" (click)="agregar(p)" [disabled]="p.stock === 0">
