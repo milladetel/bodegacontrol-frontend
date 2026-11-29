@@ -10,7 +10,11 @@ import { Producto } from '../core/models';
       @case ('STOCK_BAJO') { <span class="badge text-bg-warning">Stock bajo</span> }
       @default { <span class="badge text-bg-success">Disponible</span> }
     }
-    @if (producto().porVencer) { <span class="badge text-bg-dark ms-1">Por vencer</span> }
+    @if (producto().vencido) {
+      <span class="badge text-bg-danger ms-1">Vencido</span>
+    } @else if (producto().porVencer) {
+      <span class="badge text-bg-dark ms-1">Por vencer</span>
+    }
   `
 })
 export class EstadoBadgeComponent {
